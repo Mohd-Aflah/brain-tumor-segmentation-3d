@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Train the network</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:44rem;margin:3rem auto;padding:0 1rem}pre{white-space:pre-wrap;font-size:14px}button,input{font:inherit}</style>
+<h1>Train the network</h1>
+<p>Choose the <code>scans.npz</code> file made by <code>training/prepare.py</code>. Training uses your graphics card and takes about 25 minutes on a laptop. Keep this tab open and in front. When it finishes, download each file and put it in the folder shown in its name.</p>
+<p><label>Scans <input id="file" type="file" accept=".npz"></label> <button id="go">Start training</button></p><pre id="log" aria-live="polite"></pre><ul id="files"></ul>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script type="module">
+import { train } from './train.js'; const $ = id => document.getElementById(id), log = t => { $('log').textContent += t + '\n'; };
+$('go').onclick = async () => { const f = $('file').files[0]; if (!f) return log('Choose the scans file first.'); $('go').disabled = true; try { for (const [name, data] of Object.entries(await train(await f.arrayBuffer(), { log }))) { const a = document.createElement('a'), li = document.createElement('li'); a.href = URL.createObjectURL(new Blob([data])); a.download = name.split('/').pop(); a.textContent = name; li.append(a); $('files').append(li); } } catch (e) { log(e.message); $('go').disabled = false; } };
+</script>
+<p>© 2026 Mohammed Aflah, <a href="mailto:support@aflah.xyz">support@aflah.xyz</a></p></html>

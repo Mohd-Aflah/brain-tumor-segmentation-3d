@@ -1,0 +1,9 @@
+{
+  "name": "brain-tumor-segmentation-3d",
+  "version": "1.0.0",
+  "description": "Outlines brain tumours in 3D MRI scans, in the browser",
+  "type": "module",
+  "scripts": { "start": "npx serve .", "test": "node --test" },
+  "author": "Mohammed Aflah <support@aflah.xyz> (https://aflah.xyz)",
+  "license": "MIT"
+}
