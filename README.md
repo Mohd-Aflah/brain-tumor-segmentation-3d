@@ -4,7 +4,7 @@ A 3D neural network outlines brain tumours in MRI scans, in the browser, and sho
 
 ![3D Brain Tumor Segmentation screenshot](docs/screenshot.png)
 
-**Live demo:** https://mohd-aflah.github.io/brain-tumor-segmentation-3d/
+**Live demo:** https://brain.aflah.xyz/
 
 ## Features
 
