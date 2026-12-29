@@ -149,7 +149,7 @@ function slices() {
   if (!now) return;
   for (const c of document.querySelectorAll('figure canvas')) {
     const a = +c.dataset.a,
-      W = a === 0 ? 80 : 80,
+      W = 80,
       H = a === 2 ? 80 : 52,
       g = c.getContext('2d'),
       small = new OffscreenCanvas(W, H),
@@ -381,7 +381,7 @@ try {
   const t = info.test;
   $('results').textContent =
     `Tested on ${info.patients.test} patients it had never seen. On average its outline of the whole tumour overlapped ${pct(t.whole.mean)} with the doctors' outline, ${pct(t.core.mean)} for the core (inactive and active parts together), and ${pct(t.active.mean)} for the active edge alone. Its worst whole-tumour result was ${pct(t.whole.worst)}. The scans were shrunk to 3 mm so it can run in a browser, so small details are lost.`;
-  open(0);
+  await open(0);
 } catch (e) {
   console.error(e);
   $('verdict').textContent = 'The model could not be loaded';
