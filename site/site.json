@@ -4,6 +4,7 @@
   "url": "https://brain.aflah.xyz/",
   "repo": "https://github.com/Mohd-Aflah/brain-tumor-segmentation-3d",
   "hue": 285,
+  "theme": "dark",
   "note": "For learning only, not for diagnosis. Scans: Medical Segmentation Decathlon, CC BY-SA 4.0.",
   "packages": ".",
   "out": ".",

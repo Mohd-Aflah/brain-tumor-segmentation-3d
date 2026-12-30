@@ -79,7 +79,7 @@ The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATIO
 
 ## Credits
 
-- Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
+- Typefaces: see `kit/FONTS.md`. Icons: [Phosphor](https://phosphoricons.com), MIT Licence
 - Scans and outlines: [Medical Segmentation Decathlon](http://medicaldecathlon.com), Task 01, from the BraTS challenge, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The scans here were shrunk to 3 mm
 - The files in `samples/` and `model/` are shared under the same CC BY-SA 4.0 licence. The MIT licence covers the code only
 - 3D drawing: [Three.js](https://threejs.org), MIT licence (`vendor/THREE-LICENSE`)
