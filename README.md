@@ -57,8 +57,8 @@ Overlap is the Dice score. 100% is a perfect match with the doctors' outline.
 ## Limits
 
 - **Not a medical device.** Never use it to make a decision about a real person
-- Results differ a lot between patients. In at least one test patient it missed the active edge completely
-- In two of the four examples it marks much of the inactive core as active tumour
+- Results differ a lot between patients. The example patient BRATS_169 scores 0% for the active edge: the doctors' outline has no active edge there, but the model marks 108 points as active
+- In three of the four examples it marks more than half of the inactive core as active tumour
 - 24 test patients is a small number, so the averages are rough
 - Scans were shrunk to 3 mm per point, so small details are lost
 - Every scan in the data contains a tumour. It was never tested on healthy brains

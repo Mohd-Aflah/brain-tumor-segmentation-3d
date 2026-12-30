@@ -36,8 +36,8 @@
 <p class="lead">What it must not be used for, and where it goes wrong.</p>
 <ul>
 <li><strong>Not a medical device.</strong> Never use it to make a decision about a real person</li>
-<li>Results differ a lot between patients. In at least one test patient it missed the active edge completely</li>
-<li>In two of the four examples it marks much of the inactive core as active tumour</li>
+<li>Results differ a lot between patients. The example patient BRATS_169 scores 0% for the active edge: the doctors&#39; outline has no active edge there, but the model marks 108 points as active</li>
+<li>In three of the four examples it marks more than half of the inactive core as active tumour</li>
 <li>24 test patients is a small number, so the averages are rough</li>
 <li>Scans were shrunk to 3 mm per point, so small details are lost</li>
 <li>Every scan in the data contains a tumour. It was never tested on healthy brains</li>
