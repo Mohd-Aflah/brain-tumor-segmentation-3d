@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" style="--h:285">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training and data | 3D Brain Tumor Segmentation</title>
+<meta name="description" content="How the patients were divided, and how to train the network again in a browser.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://brain.aflah.xyz/documentation/training/">
+<meta property="og:title" content="Training and data | 3D Brain Tumor Segmentation"><meta property="og:description" content="How the patients were divided, and how to train the network again in a browser."><meta property="og:image" content="https://brain.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> 3D Brain Tumor Segmentation</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> 3D Brain Tumor Segmentation</a>
+  <nav aria-label="Main">
+    <div><p>Work</p><a href="../../" data-for="scan"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M248,124a56.11,56.11,0,0,0-32-50.61V72a48,48,0,0,0-88-26.49A48,48,0,0,0,40,72v1.39a56,56,0,0,0,0,101.2V176a48,48,0,0,0,88,26.49A48,48,0,0,0,216,176v-1.41A56.09,56.09,0,0,0,248,124ZM88,208a32,32,0,0,1-31.81-28.56A55.87,55.87,0,0,0,64,180h8a8,8,0,0,0,0-16H64A40,40,0,0,1,50.67,86.27,8,8,0,0,0,56,78.73V72a32,32,0,0,1,64,0v68.26A47.8,47.8,0,0,0,88,128a8,8,0,0,0,0,16,32,32,0,0,1,0,64Zm104-44h-8a8,8,0,0,0,0,16h8a55.87,55.87,0,0,0,7.81-.56A32,32,0,1,1,168,144a8,8,0,0,0,0-16,47.8,47.8,0,0,0-32,12.26V72a32,32,0,0,1,64,0v6.73a8,8,0,0,0,5.33,7.54A40,40,0,0,1,192,164Zm16-52a8,8,0,0,1-8,8h-4a36,36,0,0,1-36-36V80a8,8,0,0,1,16,0v4a20,20,0,0,0,20,20h4A8,8,0,0,1,208,112ZM60,120H56a8,8,0,0,1,0-16h4A20,20,0,0,0,80,84V80a8,8,0,0,1,16,0v4A36,36,0,0,1,60,120Z"/></svg> Scan</a></div>
+    <div><p>Evidence</p><a href="../../#accuracy" data-for="accuracy"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg> Accuracy</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/brain-tumor-segmentation-3d"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>For learning only, not for diagnosis. Scans: Medical Segmentation Decathlon, CC BY-SA 4.0.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run and test it</a><a href="../training/" aria-current="page">Training and data</a><a href="../code/">Code</a><a href="../limits/">Limits</a></aside>
+<article class="prose">
+<h1>Training and data</h1>
+<p class="lead">How the patients were divided, and how to train the network again in a browser.</p>
+<h2 id="how-the-data-was-divided">How the data was divided</h2>
+<p>Patients were split before training: 24 for testing, 12 for choosing the best pass, and 84 for training. No patient is in two groups. The names of the test patients are in <code>model/model.json</code>.</p>
+
+<h2 id="training-it-again">Training it again</h2>
+<ol>
+<li>Install Python, then run <code>pip install -r training/requirements.txt</code>.</li>
+<li>Run <code>python training/prepare.py scans.npz</code>. It downloads only the patients it needs, not the whole 7 GB archive.</li>
+<li>Run <code>npx serve .</code> and open <code>/training/</code>.</li>
+<li>Choose <code>scans.npz</code> and start. It takes about 25 minutes on a laptop with built-in graphics. This page loads TensorFlow.js from a public server, so it needs the internet.</li>
+<li>Download the finished files into <code>model/</code> and <code>samples/</code>, then run <code>npm test</code>.</li>
+</ol>
+<p>Training starts from fixed random numbers, but graphics cards round differently, so your results can vary a little.</p>
+
+<h2 id="data-format">Data format</h2>
+<p>Each file in <code>samples/</code> holds one byte per point, 80 by 80 by 52 points of 3 mm. A scan holds four volumes in turn: FLAIR, T1, T1 with contrast, and T2. A labels file holds 0 for healthy, 1 for swelling, 2 for inactive core and 3 for active tumour.</p>
+
+<p class="next"><a href="../run/">Back: Run and test it</a><a href="../code/">Next: Code</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

@@ -1,7 +1,7 @@
 // 3D Brain Tumor Segmentation. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
 import * as THREE from 'three';
 import { OrbitControls } from '../vendor/OrbitControls.js';
-import { overlap, volume } from './network.js';
+import { mistakes, overlap, volume } from './network.js';
 import { blur, surface } from './surface.js';
 const $ = (id) => document.getElementById(id),
   D = [80, 80, 52],
@@ -13,7 +13,15 @@ const $ = (id) => document.getElementById(id),
     ['Active edge', '#ff6f5b', [3]],
     ['All together', null, [1, 2, 3]],
   ],
-  RGB = [null, [243, 197, 82], [88, 191, 224], [255, 111, 91]],
+  /** What `mistakes` returns, in the same order: agreed, missed, marked wrongly. */
+  WRONG = [
+    ['Both marked it', '#7fd1a0'],
+    ['Missed by the network', '#ff6f5b'],
+    ['Marked by mistake', '#f3c552'],
+  ],
+  rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)),
+  /** The colours of the three kinds of point in what is shown now. */
+  colours = () => (shown === 'diff' ? WRONG : PARTS).slice(0, 3).map(([, colour]) => colour),
   WHO = ['Typical patient', 'Easier patient', 'Harder patient', 'Worst result'];
 let info,
   now = null,
@@ -120,18 +128,24 @@ function buildTumour() {
   blobs = [];
   const l = now[shown];
   if (l)
-    for (const [k, op, order] of [
-      [1, 0.32, 3],
-      [2, 0.75, 2],
-      [3, 1, 1],
-    ]) {
-      const m = Float32Array.from(l, (v) => (k === 1 ? v > 0 : v === k));
+    for (const [k, op, order] of shown === 'diff'
+      ? [
+          [1, 0.35, 3],
+          [2, 0.95, 1],
+          [3, 0.95, 2],
+        ]
+      : [
+          [1, 0.32, 3],
+          [2, 0.75, 2],
+          [3, 1, 1],
+        ]) {
+      const m = Float32Array.from(l, (v) => (k === 1 && shown !== 'diff' ? v > 0 : v === k));
       if (!m.some(Boolean)) continue;
       const b = mesh(
         blur(m, D, 1),
         0.4,
         new THREE.MeshStandardMaterial({
-          color: PARTS[k - 1][1],
+          color: colours()[k - 1],
           transparent: op < 1,
           opacity: op,
           depthWrite: op === 1,
@@ -147,6 +161,7 @@ function buildTumour() {
 }
 function slices() {
   if (!now) return;
+  const RGB = [null, ...colours().map(rgb)];
   for (const c of document.querySelectorAll('figure canvas')) {
     const a = +c.dataset.a,
       W = 80,
@@ -189,19 +204,25 @@ function slices() {
 const num = (v) => (v >= 10 ? v.toFixed(0) : v.toFixed(1)),
   pct = (v) => (v === null ? 'none' : Math.round(v * 100) + '%');
 function table() {
+  const make = (tag) => (text) => Object.assign(document.createElement(tag), { textContent: text }),
+    c = make('td'),
+    line = document.createElement('tr'),
+    wrong = shown === 'diff';
+  line.append(...(wrong ? ['Point by point', 'Volume'] : ['Part', 'Network', 'Doctors', 'Overlap']).map(make('th')));
+  $('heads').replaceChildren(line);
   $('parts').replaceChildren(
-    ...PARTS.map(([n, col, k]) => {
+    ...(wrong ? WRONG : PARTS).map(([n, col, k], i) => {
       const tr = document.createElement('tr'),
-        c = (t) => {
-          const d = document.createElement('td');
-          d.textContent = t;
-          return d;
-        },
-        first = c(n);
+        first = make('th')(n);
+      first.scope = 'row';
       if (col) {
         const i = document.createElement('i');
         i.style.background = col;
         first.prepend(i);
+      }
+      if (wrong) {
+        tr.append(first, c(num(volume(now.diff, [i + 1])) + ' ml'));
+        return tr;
       }
       tr.append(
         first,
@@ -254,6 +275,7 @@ worker.onmessage = ({ data: m }) => {
     return;
   }
   now.net = m.labels;
+  now.diff = mistakes(now.net, now.doc);
   now.time = m.seconds;
   shown = 'net';
   done();
@@ -380,7 +402,44 @@ try {
   });
   const t = info.test;
   $('results').textContent =
-    `Tested on ${info.patients.test} patients it had never seen. On average its outline of the whole tumour overlapped ${pct(t.whole.mean)} with the doctors' outline, ${pct(t.core.mean)} for the core (inactive and active parts together), and ${pct(t.active.mean)} for the active edge alone. Its worst whole-tumour result was ${pct(t.whole.worst)}. The scans were shrunk to 3 mm so it can run in a browser, so small details are lost.`;
+    `Trained on ${info.patients.train} patients, chosen on ${info.patients.validation} more, then scored once on ${info.patients.test} it had never seen. Good on the whole tumour on average, unreliable on its parts, and very different from patient to patient.`;
+  $('overlaps').replaceChildren(
+    ...[
+      ['Whole tumour', t.whole],
+      ['Core, inactive and active', t.core],
+      ['Active edge', t.active],
+    ].map(([name, v]) => {
+      const tr = document.createElement('tr');
+      tr.append(
+        Object.assign(document.createElement('th'), { scope: 'row', textContent: name }),
+        ...[v.mean, v.median, v.worst].map((share) => {
+          const td = document.createElement('td'),
+            bar = document.createElement('i'),
+            fill = document.createElement('b');
+          fill.style.width = share * 100 + '%';
+          bar.append(fill);
+          td.append(pct(share), bar);
+          return td;
+        }),
+      );
+      return tr;
+    }),
+  );
+  // Both axes run from 0 to 240 ml.
+  const X = (v) => 38 + (v / 240) * 300,
+    Y = (v) => 308 - (v / 240) * 300,
+    off = info.volumes.map(([net, doc]) => Math.abs(net - doc) / doc).sort((a, b) => a - b);
+  $('volumes').innerHTML =
+    `<svg viewBox="0 0 350 350" role="img" aria-label="Volume measured by the network against volume measured by the doctors, one dot for each test patient">${[0, 60, 120, 180, 240]
+      .map(
+        (v) =>
+          `<path d="M38 ${Y(v)}H338M${X(v)} 8V308"/><text x="32" y="${Y(v) + 4}" text-anchor="end">${v}</text><text x="${X(v)}" y="325" text-anchor="middle">${v}</text>`,
+      )
+      .join(
+        '',
+      )}<path class="even" d="M38 308L338 8"/>${info.volumes.map(([net, doc]) => `<circle cx="${X(doc)}" cy="${Y(net)}" r="5"><title>Doctors ${num(doc)} ml, network ${num(net)} ml</title></circle>`).join('')}<text x="188" y="345" text-anchor="middle">Doctors, ml. Up: network, ml</text></svg>`;
+  $('off').textContent =
+    `On the dashed line both agree. Half of the patients are off by less than ${pct((off[11] + off[12]) / 2)}, the worst by ${pct(off.at(-1))}.`;
   await open(0);
 } catch (e) {
   console.error(e);

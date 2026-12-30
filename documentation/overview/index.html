@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" style="--h:285">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview | 3D Brain Tumor Segmentation</title>
+<meta name="description" content="What the network outlines, and how well it did on 24 patients it had never seen.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://brain.aflah.xyz/documentation/overview/">
+<meta property="og:title" content="Overview | 3D Brain Tumor Segmentation"><meta property="og:description" content="What the network outlines, and how well it did on 24 patients it had never seen."><meta property="og:image" content="https://brain.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> 3D Brain Tumor Segmentation</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> 3D Brain Tumor Segmentation</a>
+  <nav aria-label="Main">
+    <div><p>Work</p><a href="../../" data-for="scan"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M248,124a56.11,56.11,0,0,0-32-50.61V72a48,48,0,0,0-88-26.49A48,48,0,0,0,40,72v1.39a56,56,0,0,0,0,101.2V176a48,48,0,0,0,88,26.49A48,48,0,0,0,216,176v-1.41A56.09,56.09,0,0,0,248,124ZM88,208a32,32,0,0,1-31.81-28.56A55.87,55.87,0,0,0,64,180h8a8,8,0,0,0,0-16H64A40,40,0,0,1,50.67,86.27,8,8,0,0,0,56,78.73V72a32,32,0,0,1,64,0v68.26A47.8,47.8,0,0,0,88,128a8,8,0,0,0,0,16,32,32,0,0,1,0,64Zm104-44h-8a8,8,0,0,0,0,16h8a55.87,55.87,0,0,0,7.81-.56A32,32,0,1,1,168,144a8,8,0,0,0,0-16,47.8,47.8,0,0,0-32,12.26V72a32,32,0,0,1,64,0v6.73a8,8,0,0,0,5.33,7.54A40,40,0,0,1,192,164Zm16-52a8,8,0,0,1-8,8h-4a36,36,0,0,1-36-36V80a8,8,0,0,1,16,0v4a20,20,0,0,0,20,20h4A8,8,0,0,1,208,112ZM60,120H56a8,8,0,0,1,0-16h4A20,20,0,0,0,80,84V80a8,8,0,0,1,16,0v4A36,36,0,0,1,60,120Z"/></svg> Scan</a></div>
+    <div><p>Evidence</p><a href="../../#accuracy" data-for="accuracy"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg> Accuracy</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/brain-tumor-segmentation-3d"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>For learning only, not for diagnosis. Scans: Medical Segmentation Decathlon, CC BY-SA 4.0.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/" aria-current="page">Overview</a><a href="../run/">Run and test it</a><a href="../training/">Training and data</a><a href="../code/">Code</a><a href="../limits/">Limits</a></aside>
+<article class="prose">
+<h1>Overview</h1>
+<p class="lead">What the network outlines, and how well it did on 24 patients it had never seen.</p>
+<p>A 3D neural network outlines brain tumours in MRI scans, in the browser, and shows how closely it matches the doctors&#39; outlines. For learning only.</p>
+<p><strong>Live:</strong> <a href="https://brain.aflah.xyz/">https://brain.aflah.xyz/</a> · <strong>Documentation:</strong> <a href="https://brain.aflah.xyz/documentation/">https://brain.aflah.xyz/documentation/</a></p>
+<div class="scroll"><table><thead><tr><th>What the network missed and marked wrongly, dark theme</th><th>Overlap and volume on 24 test patients</th><th>Documentation in the site</th></tr></thead><tbody><tr><td><span class="" style="display:block"><img src="../img/mistakes-dark.png" alt="What the network missed and marked wrongly, dark theme" loading="lazy"></span></td><td><span class="" style="display:block"><img src="../img/accuracy.png" alt="Overlap and volume on 24 test patients" loading="lazy"></span></td><td><span class="" style="display:block"><img src="../img/documentation.png" alt="Documentation in the site" loading="lazy"></span></td></tr></tbody></table></div>
+
+<h2 id="features">Features</h2>
+<ul>
+<li>The tumour in 3D inside a glass brain, split into swelling, inactive core and active edge</li>
+<li>The network reads a whole scan on your own device in a few seconds</li>
+<li>Switch between the network&#39;s outline and the doctors&#39; outline</li>
+<li>Mistakes shown point by point: what the network missed and what it marked wrongly</li>
+<li>Tumour volume from the network and from the doctors for all 24 test patients</li>
+<li>Slices from three directions, in four kinds of MRI</li>
+<li>Volume and overlap for each part</li>
+<li>Four example patients, including the network&#39;s worst result</li>
+<li>Nothing loaded from other sites</li>
+</ul>
+
+<h2 id="how-it-works">How it works</h2>
+<p><span class="wide" style="display:block"><img src="../img/architecture.svg" alt="Architecture of 3D Brain Tumor Segmentation" loading="lazy"></span></p>
+<p>The network is a small 3D U-Net with 62,172 numbers. It was trained on 84 patients. Another 12 patients were used to choose the best training pass. It was then scored once on 24 patients it had never seen:</p>
+<div class="scroll"><table><thead><tr><th>Part</th><th>Average overlap</th><th>Middle patient</th><th>Worst patient</th></tr></thead><tbody><tr><td>Whole tumour</td><td>84%</td><td>87%</td><td>57%</td></tr><tr><td>Core (inactive and active parts)</td><td>68%</td><td>80%</td><td>3%</td></tr><tr><td>Active edge</td><td>65%</td><td>77%</td><td>0%</td></tr></tbody></table></div>
+<p>Overlap is the Dice score. 100% is a perfect match with the doctors&#39; outline.</p>
+
+<p class="next"><span></span><a href="../run/">Next: Run and test it</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

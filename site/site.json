@@ -1,0 +1,22 @@
+{
+  "name": "3D Brain Tumor Segmentation",
+  "description": "A 3D neural network outlines brain tumours in MRI scans in your browser. Compare it with the doctors' outlines and see its mistakes. For learning only.",
+  "url": "https://brain.aflah.xyz/",
+  "repo": "https://github.com/Mohd-Aflah/brain-tumor-segmentation-3d",
+  "hue": 285,
+  "note": "For learning only, not for diagnosis. Scans: Medical Segmentation Decathlon, CC BY-SA 4.0.",
+  "packages": ".",
+  "out": ".",
+  "index": "index.html",
+  "nav": [
+    { "name": "Work", "items": [{ "label": "Scan", "icon": "brain", "view": "scan" }] },
+    { "name": "Evidence", "items": [{ "label": "Accuracy", "icon": "target", "view": "accuracy" }] }
+  ],
+  "docs": [
+    { "slug": "overview", "title": "Overview", "lead": "What the network outlines, and how well it did on 24 patients it had never seen.", "parts": [["README.md", null], ["README.md", "Features"], ["README.md", "How it works"]] },
+    { "slug": "run", "title": "Run and test it", "lead": "Start it on your computer and check it against the recorded results.", "parts": [["README.md", "Run it"], ["README.md", "Test it"]] },
+    { "slug": "training", "title": "Training and data", "lead": "How the patients were divided, and how to train the network again in a browser.", "parts": [["docs/DOCUMENTATION.md", "How the data was divided"], ["docs/DOCUMENTATION.md", "Training it again"], ["docs/DOCUMENTATION.md", "Data format"]] },
+    { "slug": "code", "title": "Code", "lead": "Where everything is.", "parts": [["docs/DOCUMENTATION.md", "Files"]] },
+    { "slug": "limits", "title": "Limits", "lead": "What it must not be used for, and where it goes wrong.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
+  ]
+}

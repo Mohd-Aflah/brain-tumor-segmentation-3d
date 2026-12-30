@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { Network, crop, paste, label, overlap, volume, SIZE, FULL } from '../src/network.js';
+import { Network, crop, paste, label, mistakes, overlap, volume, SIZE, FULL } from '../src/network.js';
 import { blur, surface } from '../src/surface.js';
 const root = new URL('../', import.meta.url),
   bytes = (f) => new Uint8Array(fs.readFileSync(new URL(f, root))),
@@ -70,4 +70,14 @@ test('a tumour surface is closed, faces outwards and has the right size', () => 
     assert.ok(edges.has(e.split(',').reverse().join(',')));
   }
   assert.ok(six / 6 > 1250 && six / 6 < 1550, String(six / 6));
+});
+test('mistakes are sorted into agreed, missed and marked wrongly', () => {
+  assert.deepEqual([...mistakes([0, 2, 0, 3], [0, 1, 3, 0])], [0, 1, 2, 3]);
+});
+test('the two smallest tumours have the two largest volume errors, as the page says', () => {
+  const off = info.volumes.map(([net, doctors]) => [doctors, Math.round((Math.abs(net - doctors) / doctors) * 100)]),
+    worst = off.toSorted((a, b) => b[1] - a[1]).slice(0, 2),
+    smallest = off.toSorted((a, b) => a[0] - b[0]).slice(0, 2);
+  assert.deepEqual(worst, smallest);
+  assert.deepEqual(worst.map(([, share]) => share), [80, 72]);
 });

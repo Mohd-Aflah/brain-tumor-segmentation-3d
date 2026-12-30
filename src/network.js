@@ -163,3 +163,7 @@ export const volume = (l, classes) => {
   for (const v of l) n += classes.includes(v);
   return (n * 27) / 1000;
 };
+
+/** Point by point: 0 where neither marks tumour, 1 where both do, 2 where the network missed it, 3 where only the network marks it. */
+export const mistakes = (net, doctors) =>
+  Uint8Array.from(net, (v, i) => (doctors[i] ? (v ? 1 : 2) : v ? 3 : 0));

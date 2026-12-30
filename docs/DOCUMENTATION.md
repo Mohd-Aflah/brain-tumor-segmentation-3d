@@ -4,10 +4,12 @@
 
 | File | Purpose |
 |---|---|
-| `src/network.js` | The network in plain JavaScript |
+| `src/network.js` | The network in plain JavaScript, and the comparison with the doctors |
 | `src/worker.js` | Runs it without freezing the page |
 | `src/surface.js` | Turns outlines into 3D surfaces |
 | `src/main.js` | The page |
+| `site/` | Menu, address and chapters of the site, and `build.mjs`, which writes the documentation pages |
+| `kit/` | Shared frame, typeface and icons |
 | `model/` | The trained network and its test results |
 | `samples/` | Four example patients |
 | `training/prepare.py` | Gets the scans |
