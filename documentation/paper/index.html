@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" style="--h:285">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research paper | 3D Brain Tumor Segmentation</title>
+<meta name="description" content="A 62,172-parameter 3D U-Net for brain tumour outlines at 3 mm, trained and run in a web browser.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://brain.aflah.xyz/documentation/paper/">
+<meta property="og:title" content="Research paper | 3D Brain Tumor Segmentation"><meta property="og:description" content="A 62,172-parameter 3D U-Net for brain tumour outlines at 3 mm, trained and run in a web browser."><meta property="og:image" content="https://brain.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> 3D Brain Tumor Segmentation</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> 3D Brain Tumor Segmentation</a>
+  <nav aria-label="Main">
+    <div><p>Work</p><a href="../../" data-for="scan"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M248,124a56.11,56.11,0,0,0-32-50.61V72a48,48,0,0,0-88-26.49A48,48,0,0,0,40,72v1.39a56,56,0,0,0,0,101.2V176a48,48,0,0,0,88,26.49A48,48,0,0,0,216,176v-1.41A56.09,56.09,0,0,0,248,124ZM88,208a32,32,0,0,1-31.81-28.56A55.87,55.87,0,0,0,64,180h8a8,8,0,0,0,0-16H64A40,40,0,0,1,50.67,86.27,8,8,0,0,0,56,78.73V72a32,32,0,0,1,64,0v68.26A47.8,47.8,0,0,0,88,128a8,8,0,0,0,0,16,32,32,0,0,1,0,64Zm104-44h-8a8,8,0,0,0,0,16h8a55.87,55.87,0,0,0,7.81-.56A32,32,0,1,1,168,144a8,8,0,0,0,0-16,47.8,47.8,0,0,0-32,12.26V72a32,32,0,0,1,64,0v6.73a8,8,0,0,0,5.33,7.54A40,40,0,0,1,192,164Zm16-52a8,8,0,0,1-8,8h-4a36,36,0,0,1-36-36V80a8,8,0,0,1,16,0v4a20,20,0,0,0,20,20h4A8,8,0,0,1,208,112ZM60,120H56a8,8,0,0,1,0-16h4A20,20,0,0,0,80,84V80a8,8,0,0,1,16,0v4A36,36,0,0,1,60,120Z"/></svg> Scan</a></div>
+    <div><p>Evidence</p><a href="../../#accuracy" data-for="accuracy"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg> Accuracy</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/brain-tumor-segmentation-3d"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>For learning only, not for diagnosis. Scans: Medical Segmentation Decathlon, CC BY-SA 4.0.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run and test it</a><a href="../training/">Training and data</a><a href="../code/">Code</a><a href="../paper/" aria-current="page">Research paper</a><a href="../limits/">Limits</a></aside>
+<article class="prose">
+<h1>Research paper</h1>
+<p class="lead">A 62,172-parameter 3D U-Net for brain tumour outlines at 3 mm, trained and run in a web browser.</p>
+<p>Mohammed Aflah, 2026. Technical report, not peer reviewed.</p>
+
+<h2 id="abstract">Abstract</h2>
+<p>This report describes a small three-dimensional U-Net that outlines brain tumours in four kinds of MRI scan. The question is how much of the task is left when the network is small enough to train in a browser tab on a laptop and to run there in plain JavaScript. The network has 62,172 parameters. It works on scans shrunk to 3 mm per point. It was trained on 84 patients, chosen with 12 patients and scored on 24 other patients from Task 01 of the Medical Segmentation Decathlon. The mean Dice score was 0.838 for the whole tumour, 0.677 for the tumour core and 0.647 for the active part. The medians were 0.870, 0.795 and 0.773, and the worst patients scored 0.572, 0.029 and 0. The network finds the tumour in most patients but separates the inactive core badly. No simple baseline was measured and the test group is small. The work is a careful application of known methods, not a new method, and it is not a medical device.</p>
+
+<h2 id="introduction">Introduction</h2>
+<p>Outlining a brain tumour by hand on MRI is slow, and experts differ. Automatic outlining is a well studied problem, and the strongest published systems use large networks, full resolution scans and strong graphics cards.</p>
+<p>This project asks a smaller question. What can a network do if every part of the work, training included, must fit in a web browser on an ordinary laptop?</p>
+<p>What is different here is the setting, not the algorithm:</p>
+<ul>
+<li>Training runs in a browser page with TensorFlow.js on the graphics card of a laptop.</li>
+<li>The finished network runs in 169 lines of plain JavaScript without a machine learning library, and the tests compare it with the scores that were recorded after training.</li>
+<li>The reader can see the errors of the network point by point next to the outline of the doctors, on four example patients that include the worst whole tumour result.</li>
+</ul>
+<p>The layers, the loss terms, the learning rate schedule and the data all come from earlier work.</p>
+
+<h2 id="related-work">Related work</h2>
+<p>The U-Net joins a path that shrinks the picture to a path that enlarges it again, with links between equal sizes [1]. The 3D U-Net extends this to volumes [2], and V-Net introduced a loss based on the Dice overlap for volumes [3]. nnU-Net showed that a plain U-Net with carefully chosen settings is a strong general method [4]. This project keeps the plain shape and makes it very small.</p>
+<p>The BRATS benchmark defined the usual regions (whole tumour, core, active tumour) and compared many methods on them [5]. The scans used here reached this project through the Medical Segmentation Decathlon [6, 7].</p>
+<p>The scoring follows the overlap measure of Dice [8]. A later consensus paper on validation warns that overlap measures behave badly for small structures and for empty references [9]. Both cases occur here and are discussed below.</p>
+
+<h2 id="data">Data</h2>
+<div class="scroll"><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Source</td><td>Medical Segmentation Decathlon, Task 01, from the BraTS challenge</td></tr><tr><td>Licence</td><td>CC BY-SA 4.0</td></tr><tr><td>Patients used</td><td>120, picked by a shuffle with fixed seed 7</td></tr><tr><td>Training, validation, test</td><td>84, 12, 24</td></tr><tr><td>Scan types</td><td>FLAIR, T1, T1 with contrast, T2</td></tr><tr><td>Stored size</td><td>80 x 80 x 52 points of 3 mm, one byte per point</td></tr><tr><td>Size read by the network</td><td>56 x 64 x 52 points</td></tr></tbody></table></div>
+<p><code>training/prepare.py</code> reads only the needed files out of the archive of 7,608,266,240 bytes. It never stores the whole archive.</p>
+<p><strong>Preparation.</strong> Each scan type is scaled by the mean and spread of its own non-zero points, cut to the range from -3 to 5, averaged over blocks of 3 x 3 x 3 points and stored as one byte. The label of a block is the most frequent label inside it.</p>
+<p><strong>Labels.</strong> 0 is healthy, 1 is swelling, 2 is inactive core and 3 is active tumour. Three regions are scored: whole tumour (1, 2 and 3), core (2 and 3) and active tumour (3).</p>
+<p><strong>Split.</strong> After the shuffle the first 24 patients are the test group, the next 12 are the validation group and the rest are for training. No patient is in two groups. The test names are listed in <code>model/model.json</code>. The split was not balanced for tumour size or hospital.</p>
+
+<h2 id="method">Method</h2>
+<p><strong>Network.</strong> Ten convolutions in a U shape with two size reductions:</p>
+<div class="scroll"><table><thead><tr><th>Layer</th><th>Channels in, out</th><th>Kernel</th><th>Step</th></tr></thead><tbody><tr><td>a</td><td>4, 8</td><td>3</td><td>1</td></tr><tr><td>b</td><td>8, 16</td><td>3</td><td>2</td></tr><tr><td>c</td><td>16, 16</td><td>3</td><td>1</td></tr><tr><td>d</td><td>16, 32</td><td>3</td><td>2</td></tr><tr><td>e</td><td>32, 32</td><td>3</td><td>1</td></tr><tr><td>f</td><td>32, 16</td><td>1</td><td>1</td></tr><tr><td>g</td><td>16, 16</td><td>3</td><td>1</td></tr><tr><td>h</td><td>16, 8</td><td>1</td><td>1</td></tr><tr><td>i</td><td>8, 8</td><td>3</td><td>1</td></tr><tr><td>o</td><td>8, 4</td><td>1</td><td>1</td></tr></tbody></table></div>
+<p>Every layer except the last is followed by instance normalisation without learned scale [10] and by a ReLU. Enlarging repeats each point twice along each axis. The links between equal sizes add values and do not stack channels:</p>
+<pre><code>p = a(x)
+q = c(b(p))
+s = e(d(q))
+r = g(q + enlarge(f(s)))
+scores = o(i(p + enlarge(h(r))))
+</code></pre>
+<p>The weights start from normal random numbers with variance 2 / inputs [11], and the seed is fixed.</p>
+<p><strong>Loss.</strong> Let p be the softmax output, t the true class as 0 or 1, and w = (0.3, 1, 1.5, 1.5) the class weights. The loss is weighted cross entropy plus a soft Dice term, averaged over the three regions R:</p>
+<pre><code>CE   = - sum(w_c * t_c * log p_c) / sum(w_c * t_c)
+D_R  = (2 * sum(p_R * t_R) + 1) / (sum(p_R) + sum(t_R) + 1)
+loss = CE + (1/3) * sum over R of (1 - D_R)
+</code></pre>
+<p>Here p_R and t_R are the sums over the classes that belong to region R.</p>
+<p><strong>Training.</strong> 22 passes over 84 patients, one patient per step, so 1,848 steps. The optimiser is Adam [12] with the weights shrunk by 0.0001 times the learning rate before each step, in the manner of decoupled weight decay [13]. The learning rate rises from 0.00024 to 0.006 during the first 30 percent of the steps and then falls almost to zero along a cosine, a one-cycle schedule [14]. Gradients are scaled down together when their total length is above 1.</p>
+<p><strong>Variation of the training scans.</strong> Mirror image along the first axis with probability 0.5 and along the second with 0.2, a shift of up to 3 points along each axis, a random factor from 0.85 to 1.15 and a random offset from -0.15 to 0.15 per scan type.</p>
+<p><strong>Choice of the model.</strong> After each pass the mean Dice score of the three regions is computed on the 12 validation patients. The weights of the best pass are kept. The test patients are scored once, after training, with the JavaScript network that the page uses.</p>
+
+<h2 id="experiments">Experiments</h2>
+<p>There is one training run. The measure for each patient and region is</p>
+<pre><code>Dice = 2 * |A and B| / (|A| + |B|)
+</code></pre>
+<p>where A is the outline of the network and B is the outline of the doctors. A patient is left out of a region only when both outlines are empty. When only the reference is empty, the score is 0. Volume is the number of points times 0.027 cubic centimetres.</p>
+<p>The mean, median and worst value over the test patients were recorded, and also both whole tumour volumes of every test patient. The single Dice scores were stored only for the four example patients, so this report cannot give a standard deviation or a confidence interval for the means.</p>
+<p>The counts per class for the example patients in the next chapter were computed for this report. They come from running the published weights on the four published scans with <code>src/network.js</code>. No new training was done.</p>
+
+<h2 id="results">Results</h2>
+<p><strong>Overlap on the 24 test patients</strong></p>
+<div class="scroll"><table><thead><tr><th>Region</th><th>Mean Dice</th><th>Median</th><th>Worst</th><th>Patients</th></tr></thead><tbody><tr><td>Whole tumour</td><td>0.838</td><td>0.870</td><td>0.572</td><td>24</td></tr><tr><td>Core</td><td>0.677</td><td>0.795</td><td>0.029</td><td>24</td></tr><tr><td>Active tumour</td><td>0.647</td><td>0.773</td><td>0</td><td>24</td></tr></tbody></table></div>
+<p>The validation score, averaged over the three regions, was 0.736. The same average on the test patients is 0.721. The best pass was pass 22 of 22, the last one.</p>
+<p><strong>Volume of the whole tumour.</strong> Computed from the 24 pairs in <code>model/model.json</code>, the mean absolute error is 17.5 cubic centimetres and the median is 11.2. The reference volumes run from 6.9 to 219.5 cubic centimetres. The network gave a larger volume than the doctors in 14 patients and a smaller one in 10. The median relative error is 14 percent. The two smallest tumours have the largest relative errors, 80 and 72 percent.</p>
+<p><strong>The four example patients</strong></p>
+<div class="scroll"><table><thead><tr><th>Patient</th><th>Whole</th><th>Core</th><th>Active</th><th>Inactive core points in the reference</th><th>Of these marked active</th></tr></thead><tbody><tr><td>BRATS_147</td><td>0.860</td><td>0.886</td><td>0.808</td><td>358</td><td>205</td></tr><tr><td>BRATS_361</td><td>0.916</td><td>0.883</td><td>0.848</td><td>467</td><td>243</td></tr><tr><td>BRATS_169</td><td>0.762</td><td>0.029</td><td>0</td><td>1,571</td><td>18</td></tr><tr><td>BRATS_373</td><td>0.572</td><td>0.767</td><td>0.587</td><td>74</td><td>43</td></tr></tbody></table></div>
+<p><span class="" style="display:block"><img src="../img/accuracy.png" alt="Overlap and volume on the 24 test patients, as the site shows them" loading="lazy"></span></p>
+<p><strong>Failures.</strong> In three of the four example patients more than half of the inactive core is marked as active tumour. In BRATS_169 the reference has a large inactive core and no active tumour at all. The network calls most of that core swelling (1,064 of 1,571 points) and marks 108 points as active that are not. That explains both the core score of 0.029 and the active score of 0. BRATS_373 has the smallest tumour of the test group. The network marks almost twice its volume, and its whole tumour score is the worst of all.</p>
+
+<h2 id="discussion">Discussion</h2>
+<p>The network is useful for finding where the tumour is. The median whole tumour score of 0.870 at 3 mm shows that much of the large shape survives strong shrinking and a very small network. Telling the parts of the tumour apart is much weaker. The means of the core and the active part lie more than 0.1 below their medians, so a few patients fail badly while most do fairly well.</p>
+<p>The core score hides a weakness. It counts inactive and active points together, so inactive core marked as active costs nothing there. Scored alone, the inactive core reaches a Dice score between 0.01 and 0.22 in the four example patients.</p>
+<p>The best validation score came in the last pass. This suggests that training may have stopped before the network was finished, and more passes could help. This was not tested.</p>
+<p>These scores must not be set beside published BraTS results. Those are measured at full resolution on other patients.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>One training run with one seed. The change between runs was not measured.</li>
+<li>24 test patients, without confidence intervals.</li>
+<li>No comparison with a simple baseline, for example a brightness threshold on FLAIR, and none with a larger network. How much the network adds over a simple rule is therefore unknown.</li>
+<li>Both outlines were compared at 3 mm. Errors against the original 1 mm outlines were not measured.</li>
+<li>Every patient in the data has a tumour. The behaviour on healthy brains is unknown.</li>
+<li>The hospital, the scanner, age and sex were not examined.</li>
+<li>Scores of the 20 test patients that are not examples were not stored one by one.</li>
+</ul>
+
+<h2 id="ethics-and-safe-use">Ethics and safe use</h2>
+<p>This is a teaching project. It is not a medical device, and it must not be used for any decision about a real person. An outline that looks sharp in 3D can still be wrong, so the site shows the missed and wrongly marked points and includes the worst whole tumour case.</p>
+<p>The scans are public research data that were shared for reuse. The example scans and the trained weights are passed on under the licence of the data, CC BY-SA 4.0. The page shows only the four example patients and accepts no scans from visitors, so it collects no health data.</p>
+
+<h2 id="reproducing-this-work">Reproducing this work</h2>
+<p>To check the published model, run <code>npm test</code> with Node.js 22. The tests run the network on the four example patients, and compare raw scores, overlaps and volumes with the recorded values.</p>
+<p>To train again:</p>
+<ol>
+<li><code>pip install -r training/requirements.txt</code></li>
+<li><code>python training/prepare.py scans.npz</code> fetches 120 patients and writes the shrunk scans.</li>
+<li><code>npx serve .</code>, then open <code>/training/</code>, choose <code>scans.npz</code> and start. It takes about 25 minutes on a laptop with built-in graphics.</li>
+<li>Put the downloaded files into <code>model/</code> and <code>samples/</code>, and run <code>npm test</code>.</li>
+</ol>
+<p>All settings are in <code>training/net.js</code> and <code>training/train.js</code>. The library is TensorFlow.js 4.22.0, checked by its hash. Graphics cards round differently, so a new run can give slightly different numbers. Two things are not fixed: the version of NumPy is not pinned, and the loss and validation score of each pass are printed during training but were not saved in the repository.</p>
+
+<h2 id="references">References</h2>
+<ol>
+<li>O. Ronneberger, P. Fischer, T. Brox. U-Net: Convolutional Networks for Biomedical Image Segmentation. 2015. <a href="https://arxiv.org/abs/1505.04597">https://arxiv.org/abs/1505.04597</a></li>
+<li>Ö. Çiçek, A. Abdulkadir, S. S. Lienkamp, T. Brox, O. Ronneberger. 3D U-Net: Learning Dense Volumetric Segmentation from Sparse Annotation. 2016. <a href="https://arxiv.org/abs/1606.06650">https://arxiv.org/abs/1606.06650</a></li>
+<li>F. Milletari, N. Navab, S.-A. Ahmadi. V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation. 2016. <a href="https://arxiv.org/abs/1606.04797">https://arxiv.org/abs/1606.04797</a></li>
+<li>F. Isensee, P. F. Jaeger, S. A. A. Kohl, J. Petersen, K. H. Maier-Hein. nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation. Nature Methods 18, 203-211. Published online 2020. <a href="https://doi.org/10.1038/s41592-020-01008-z">https://doi.org/10.1038/s41592-020-01008-z</a></li>
+<li>B. H. Menze et al. The Multimodal Brain Tumor Image Segmentation Benchmark (BRATS). IEEE Transactions on Medical Imaging 34(10), 1993-2024, 2015. <a href="https://doi.org/10.1109/TMI.2014.2377694">https://doi.org/10.1109/TMI.2014.2377694</a></li>
+<li>M. Antonelli et al. The Medical Segmentation Decathlon. Nature Communications 13, 4128, 2022. <a href="https://doi.org/10.1038/s41467-022-30695-9">https://doi.org/10.1038/s41467-022-30695-9</a></li>
+<li>A. L. Simpson et al. A large annotated medical image dataset for the development and evaluation of segmentation algorithms. 2019. <a href="https://arxiv.org/abs/1902.09063">https://arxiv.org/abs/1902.09063</a></li>
+<li>L. R. Dice. Measures of the Amount of Ecologic Association Between Species. Ecology 26(3), 297-302, 1945. <a href="https://doi.org/10.2307/1932409">https://doi.org/10.2307/1932409</a></li>
+<li>L. Maier-Hein et al. Metrics reloaded: recommendations for image analysis validation. Nature Methods 21, 195-212, 2024. <a href="https://doi.org/10.1038/s41592-023-02151-z">https://doi.org/10.1038/s41592-023-02151-z</a></li>
+<li>D. Ulyanov, A. Vedaldi, V. Lempitsky. Instance Normalization: The Missing Ingredient for Fast Stylization. 2016. <a href="https://arxiv.org/abs/1607.08022">https://arxiv.org/abs/1607.08022</a></li>
+<li>K. He, X. Zhang, S. Ren, J. Sun. Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification. 2015. <a href="https://arxiv.org/abs/1502.01852">https://arxiv.org/abs/1502.01852</a></li>
+<li>D. P. Kingma, J. Ba. Adam: A Method for Stochastic Optimization. 2014. <a href="https://arxiv.org/abs/1412.6980">https://arxiv.org/abs/1412.6980</a></li>
+<li>I. Loshchilov, F. Hutter. Decoupled Weight Decay Regularization. 2017. <a href="https://arxiv.org/abs/1711.05101">https://arxiv.org/abs/1711.05101</a></li>
+<li>L. N. Smith, N. Topin. Super-Convergence: Very Fast Training of Neural Networks Using Large Learning Rates. 2017. <a href="https://arxiv.org/abs/1708.07120">https://arxiv.org/abs/1708.07120</a></li>
+</ol>
+
+<p class="next"><a href="../code/">Back: Code</a><a href="../limits/">Next: Limits</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

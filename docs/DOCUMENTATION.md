@@ -9,6 +9,7 @@
 | `src/surface.js` | Turns outlines into 3D surfaces |
 | `src/main.js` | The page |
 | `site/` | Menu, address and chapters of the site, and `build.mjs`, which writes the documentation pages |
+| `docs/PAPER.md` | The research paper: question, method, data, results, limits and references |
 | `kit/` | Shared frame, typeface and icons |
 | `model/` | The trained network and its test results |
 | `samples/` | Four example patients |

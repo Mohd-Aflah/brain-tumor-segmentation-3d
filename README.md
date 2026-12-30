@@ -4,7 +4,7 @@ A 3D neural network outlines brain tumours in MRI scans, in the browser, and sho
 
 ![A scan with the network's outline in 3D](docs/pictures/scan.png)
 
-**Live:** https://brain.aflah.xyz/ · **Documentation:** https://brain.aflah.xyz/documentation/
+**Live:** https://brain.aflah.xyz/ · **Documentation:** https://brain.aflah.xyz/documentation/ · **Paper:** [docs/PAPER.md](docs/PAPER.md)
 
 | What the network missed and marked wrongly, dark theme | Overlap and volume on 24 test patients | Documentation in the site |
 |---|---|---|
@@ -73,6 +73,7 @@ Overlap is the Dice score. 100% is a perfect match with the doctors' outline.
 | [Training and data](https://brain.aflah.xyz/documentation/training/) | How the patients were divided, and how to train the network again in a browser. |
 | [Code](https://brain.aflah.xyz/documentation/code/) | Where everything is. |
 | [Limits](https://brain.aflah.xyz/documentation/limits/) | What it must not be used for, and where it goes wrong. |
+| [Research paper](https://brain.aflah.xyz/documentation/paper/) | Question, method, data, results, failures and references. |
 
 The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
 

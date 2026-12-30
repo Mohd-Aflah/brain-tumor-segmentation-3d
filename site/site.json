@@ -17,6 +17,7 @@
     { "slug": "run", "title": "Run and test it", "lead": "Start it on your computer and check it against the recorded results.", "parts": [["README.md", "Run it"], ["README.md", "Test it"]] },
     { "slug": "training", "title": "Training and data", "lead": "How the patients were divided, and how to train the network again in a browser.", "parts": [["docs/DOCUMENTATION.md", "How the data was divided"], ["docs/DOCUMENTATION.md", "Training it again"], ["docs/DOCUMENTATION.md", "Data format"]] },
     { "slug": "code", "title": "Code", "lead": "Where everything is.", "parts": [["docs/DOCUMENTATION.md", "Files"]] },
+    { "slug": "paper", "title": "Research paper", "lead": "A 62,172-parameter 3D U-Net for brain tumour outlines at 3 mm, trained and run in a web browser.", "parts": [["docs/PAPER.md", null], ["docs/PAPER.md", "Abstract"], ["docs/PAPER.md", "Introduction"], ["docs/PAPER.md", "Related work"], ["docs/PAPER.md", "Data"], ["docs/PAPER.md", "Method"], ["docs/PAPER.md", "Experiments"], ["docs/PAPER.md", "Results"], ["docs/PAPER.md", "Discussion"], ["docs/PAPER.md", "Limits"], ["docs/PAPER.md", "Ethics and safe use"], ["docs/PAPER.md", "Reproducing this work"], ["docs/PAPER.md", "References"]] },
     { "slug": "limits", "title": "Limits", "lead": "What it must not be used for, and where it goes wrong.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
   ]
 }
