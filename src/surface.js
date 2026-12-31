@@ -67,13 +67,17 @@ export function surface(v, [X, Y, Z], level) {
       flip ? T.push(a, c, b, a, d, c) : T.push(a, b, c, a, c, d);
     },
     k = (x, y, z) => id[(x * Y + y) * Z + z];
-  for (let x = 1; x < X - 1; x++)
-    for (let y = 1; y < Y - 1; y++)
-      for (let z = 1; z < Z - 1; z++) {
+  // Every crossed edge gets a square between the four cells around it. An edge on a side of the volume gets none.
+  for (let x = 0; x < X - 1; x++)
+    for (let y = 0; y < Y - 1; y++)
+      for (let z = 0; z < Z - 1; z++) {
         const s = at(x, y, z) > level;
-        if (s !== at(x + 1, y, z) > level) quad(k(x, y - 1, z - 1), k(x, y, z - 1), k(x, y, z), k(x, y - 1, z), !s);
-        if (s !== at(x, y + 1, z) > level) quad(k(x - 1, y, z - 1), k(x - 1, y, z), k(x, y, z), k(x, y, z - 1), !s);
-        if (s !== at(x, y, z + 1) > level) quad(k(x - 1, y - 1, z), k(x, y - 1, z), k(x, y, z), k(x - 1, y, z), !s);
+        if (y && z && s !== at(x + 1, y, z) > level)
+          quad(k(x, y - 1, z - 1), k(x, y, z - 1), k(x, y, z), k(x, y - 1, z), !s);
+        if (x && z && s !== at(x, y + 1, z) > level)
+          quad(k(x - 1, y, z - 1), k(x - 1, y, z), k(x, y, z), k(x, y, z - 1), !s);
+        if (x && y && s !== at(x, y, z + 1) > level)
+          quad(k(x - 1, y - 1, z), k(x, y - 1, z), k(x, y, z), k(x - 1, y, z), !s);
       }
   return { points: new Float32Array(P), triangles: new Uint32Array(T) };
 }
