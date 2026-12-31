@@ -15,7 +15,7 @@
 | `samples/` | Four example patients |
 | `training/prepare.py` | Gets the scans |
 | `training/index.html` | Trains the network in the browser |
-| `test/brain.test.js` | Tests |
+| `test/` | Tests |
 
 ## Training it again
 
